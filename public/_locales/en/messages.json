@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "Image to Fullscreen"
+  },
+  "extensionDescription": {
+    "message": "Adds a shadcn-inspired button to images so they can open in a fullscreen overlay."
+  },
+  "fullscreenButtonLabel": {
+    "message": "View image in fullscreen"
+  },
+  "closeButtonLabel": {
+    "message": "Close fullscreen"
+  },
+  "overlayAltFallback": {
+    "message": "Fullscreen preview"
+  },
+  "downloadButtonLabel": {
+    "message": "Download image"
+  },
+  "openInNewTabLabel": {
+    "message": "Open in new tab"
+  }
+}

@@ -1,0 +1,168 @@
+:root {
+  color-scheme: light dark;
+  --i2f-bg: rgba(15, 23, 42, 0.9);
+  --i2f-border: rgba(148, 163, 184, 0.4);
+  --i2f-button-bg: rgba(15, 23, 42, 0.95);
+  --i2f-button-bg-hover: rgba(30, 41, 59, 0.95);
+  --i2f-button-text: #f8fafc;
+  --i2f-overlay-backdrop: rgba(2, 6, 23, 0.75);
+}
+
+.i2f-prevent-scroll {
+  overflow: hidden;
+}
+
+.i2f-floating-button {
+  position: absolute;
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--i2f-border);
+  background: var(--i2f-button-bg);
+  color: var(--i2f-button-text);
+  font-family: "Inter", "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.3),
+    0 4px 6px -4px rgba(15, 23, 42, 0.4);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+}
+
+.i2f-floating-button:hover {
+  background: var(--i2f-button-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.4);
+}
+
+.i2f-floating-button:active {
+  transform: translateY(1px);
+}
+
+.i2f-floating-button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.i2f-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  backdrop-filter: blur(8px);
+  min-height: 100vh;
+  background: var(--i2f-overlay-backdrop);
+}
+
+.i2f-overlay[hidden] {
+  display: none;
+}
+
+.i2f-overlay__backdrop {
+  position: fixed;
+  inset: -20vh 0;
+  width: 100vw;
+  height: 140vh;
+  background: var(--i2f-overlay-backdrop);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@supports (height: 100dvh) {
+  .i2f-overlay__backdrop {
+    inset: -10dvh 0;
+    height: 120dvh;
+  }
+}
+
+.i2f-overlay__content {
+  position: relative;
+  width: min(95vw, 1600px);
+  border-radius: 1rem;
+  border: 1px solid var(--i2f-border);
+  background: #0f172a;
+  padding: 2.5rem 1.5rem 2rem;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.65);
+  margin: 0 auto 2rem;
+  z-index: 1;
+}
+
+.i2f-overlay__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.i2f-overlay__close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--i2f-border);
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--i2f-button-text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 120ms ease, border 120ms ease;
+  z-index: 1;
+}
+
+.i2f-overlay__close:hover {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(248, 250, 252, 0.8);
+}
+
+.i2f-overlay__close:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.i2f-overlay__controls {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 2;
+}
+
+.i2f-overlay__fab-button {
+  border-radius: 999px;
+  border: 1px solid var(--i2f-border);
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--i2f-button-text);
+  width: 3rem;
+  height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 15px 30px -12px rgba(15, 23, 42, 0.65);
+  transition: transform 120ms ease, background 120ms ease, border 120ms ease;
+}
+
+.i2f-overlay__fab-button:hover {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(248, 250, 252, 0.6);
+  transform: translateY(-1px);
+}
+
+.i2f-overlay__fab-button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}

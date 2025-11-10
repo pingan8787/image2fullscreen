@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "图片一键全屏"
+  },
+  "extensionDescription": {
+    "message": "为页面上的合规图片追加 shadcn 风格的全屏按钮，点击即可全屏预览。"
+  },
+  "fullscreenButtonLabel": {
+    "message": "全屏查看图片"
+  },
+  "closeButtonLabel": {
+    "message": "关闭全屏"
+  },
+  "overlayAltFallback": {
+    "message": "全屏预览"
+  },
+  "downloadButtonLabel": {
+    "message": "下载图片"
+  },
+  "openInNewTabLabel": {
+    "message": "新标签页打开"
+  }
+}
